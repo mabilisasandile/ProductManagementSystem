@@ -1,0 +1,58 @@
+﻿@page
+@model ProductManagementSystem.Pages.Products.CreateModel
+
+<div class="container">
+    <h1>Create Product</h1>
+    <form class="form-horizontal" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label for="Name">Name</label>
+            <input type="text" class="form-control" id="Name" />
+        </div>
+        <div class="form-group">
+            <label for="Description">Description</label>
+            <input type="text" class="form-control" id="Description" />
+        </div>
+        <div class="form-group">
+            <label for="Price">Price</label>
+            <input type="number" class="form-control" id="Price" />
+        </div>
+        <div class="form-group">
+            <label for="Quantity">Quantity</label>
+            <input type="number" class="form-control" id="Quantity" />
+        </div>
+        <button type="button" class="btn btn-primary mt-3" id="saveBtn">Save</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $("#saveBtn").click(function() {
+
+            var product = {
+                name: $("#Name").val(),
+                description: $("#Description").val(),
+                price: $("#Price").val(),
+                quantity: $("#Quantity").val()
+            };
+
+            $.ajax({
+                url: '@Url.Page("/Products/Create")',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                data: JSON.stringify(product),
+                success: function() {
+                    alert('Saved Successfully');
+                    // Clear input fields
+                    $("#Name").val('');
+                    $("#Description").val('');
+                    $("#Price").val('');
+                    $("#Quantity").val('');
+                }
+            });
+        });
+    </script>
+}

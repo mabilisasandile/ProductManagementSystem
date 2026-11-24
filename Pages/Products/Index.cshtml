@@ -1,0 +1,80 @@
+﻿@page
+@model ProductManagementSystem.Pages.Products.IndexModel
+
+<div>
+    <div>
+        <h1>Products</h1>
+        <a class="btn btn-primary mb-3" asp-page="/Products/Create">Create New Product</a>
+    </div>
+    @Html.AntiForgeryToken()
+    <table id="productsTable" class="table table-striped mt-3">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#productsTable').DataTable({
+                ajax: {
+                    url: '/Products?handler=GetProducts',
+                    type: 'GET',
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'name' },
+                    { data: 'description' },
+                    { data: 'price' },
+                    { data: 'quantity' },
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            return `
+                            <button class="btn btn-primary editBtn" data-id="${data}">Edit</button>
+                            <button class="btn btn-danger deleteBtn" data-id="${data}">Delete</button>`;
+                        }
+                    }
+                ]
+            });
+
+            // Handle Edit button click
+            $(document).on("click", ".editBtn", function()
+            {
+                let id = $(this).data("id");
+
+                window.location.href = `/Products/Edit?productId=${id}`;
+            })
+
+            // Handle Delete button click
+            $(document).on("click", ".deleteBtn", function ()
+            {
+                let id = $(this).data("id");
+
+                $.ajax({
+                    url: `/Products?handler=Delete&id=${id}`,
+                    type: 'POST',
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function ()
+                    {
+                    alert("Product Deleted");
+                    $('#productsTable')
+                      .DataTable()
+                      .ajax.reload();
+                    }
+                });
+            });
+        });
+    </script>
+}
