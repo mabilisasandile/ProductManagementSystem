@@ -26,6 +26,24 @@
     <script>
         $(document).ready(function () {
             $('#productsTable').DataTable({
+                responsive: true,
+                dom: 'Bfrtip',      // B - Buttons, f - Search Filter, r - Processing Display, t - Table, i - Information, p - Pagination
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: 'Export Excel',
+                        title: 'Products'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: 'Export PDF',
+                        title: 'Products'
+                    },
+                    {
+                        extend: 'print',
+                        text: 'Print'
+                    }
+                ],
                 ajax: {
                     url: '/Products?handler=GetProducts',
                     type: 'GET',
