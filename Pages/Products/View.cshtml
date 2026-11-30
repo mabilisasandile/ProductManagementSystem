@@ -1,0 +1,15 @@
+﻿@page
+@model ProductManagementSystem.Pages.Products.ViewModel
+
+<div class="container">
+    <h1>Product Details</h1>
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Product.Name</h5>
+            <p class="card-text"><strong>Description:</strong> @Model.Product.Description</p>
+            <p class="card-text"><strong>Price:</strong> @("R" + Model.Product.Price)</p>
+            <p class="card-text"><strong>Quantity:</strong> @Model.Product.Quantity</p>
+            <a asp-page="/Products/Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

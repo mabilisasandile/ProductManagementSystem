@@ -40,6 +40,7 @@
                         data: 'id',
                         render: function (data) {
                             return `
+                            <button class="btn btn-success viewBtn" data-id="${data}">View</button>
                             <button class="btn btn-primary editBtn" data-id="${data}">Edit</button>
                             <button class="btn btn-danger deleteBtn" data-id="${data}">Delete</button>`;
                         }
@@ -47,11 +48,17 @@
                 ]
             });
 
+            // Handle View button click
+            $(document).on("click", ".viewBtn", function()
+            {
+                let id = $(this).data("id");
+                window.location.href = `/Products/View?productId=${id}`;
+            })
+
             // Handle Edit button click
             $(document).on("click", ".editBtn", function()
             {
                 let id = $(this).data("id");
-
                 window.location.href = `/Products/Edit?productId=${id}`;
             })
 
